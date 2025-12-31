@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दीदी का उपहार</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Sacramento&family=Playfair+Display:wght@700&family=Cinzel:wght@700&family=Parisienne&family=Amatic+SC:wght@700&family=WindSong:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/feedback.css">
+</head>
+
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Heart Particles Background -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Magic Dust -->
+    <div class="magic-dust" id="magicDust"></div>
+
+    <!-- Floating Roses -->
+    <div class="rose-container" id="roseContainer"></div>
+
+    <!-- Navigation Bar -->
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">दीदी का उपहार</a>
+
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link" data-route="home">
+                        <i class="fas fa-home nav-icon"></i>
+                        शुभकामनाओं का पत्र
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/journey" class="nav-link" data-route="journey">
+                        <i class="fas fa-heart nav-icon"></i>
+                        हमारा साथ
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/gift" class="nav-link active" data-route="gift">
+                        <i class="fas fa-gift nav-icon"></i>
+                        आपके लिए खास तोहफा
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/memories" class="nav-link" data-route="memories">
+                        <i class="fas fa-images nav-icon"></i>
+                        अनमोल यादें
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/promise" class="nav-link" data-route="promise">
+                        <i class="fas fa-star nav-icon"></i>
+                        आपके विचार
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Feedback Form Section -->
+    <section class="feedback-section" id="feedback">
+        <h1 class="feedback-title">अपने विचार साझा करें</h1>
+        <p class="feedback-subtitle">
+            आपके विचार हमारे लिए बहुत मायने रखते हैं। कृपया अपने अनुभव साझा करें और
+            इस खूबसूरत रिश्ते को और भी खास बनाने में हमारी मदद करें।
+        </p>
+
+        <div class="feedback-form">
+            <div class="form-group">
+                <label for="feedbackText" class="form-label">
+                    <i class="fas fa-comment-dots"></i> आपके विचार
+                </label>
+                <textarea id="feedbackText" class="form-textarea"
+                    placeholder="यहाँ अपने विचार लिखें... आपको क्या अच्छा लगा, कोई सुझाव या कोई खास पल जिसे आप साझा करना चाहें..."
+                    rows="6"></textarea>
+            </div>
+
+            <button type="button" class="submit-btn" id="submitFeedback">
+                <span id="btnText">विचार भेजें</span>
+                <div class="loading-spinner" id="loadingSpinner"></div>
+            </button>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="success-text">आपके विचारों के लिए धन्यवाद!</h3>
+                <p class="success-desc">
+                    आपके शब्द हमें बहुत खुशी देते हैं। ये इस रिश्ते के सफ़र को
+                    और भी यादगार बनाने में मदद करेंगे। 💖
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Enhanced Creative Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>हमारा प्यारा रिश्ता</h3>
+                <p style="color: #ccccff; line-height: 1.8; font-size: 1.1rem; margin-bottom: 20px;">
+                    दीदी और जीजा जी, आपके साथ जुड़ा हर पल मेरे दिल में एक खूबसूरत याद बनकर बस गया है।
+                    यह छोटा सा डिजिटल संदेश आपके प्रति मेरे स्नेह, सम्मान और आभार का प्रतीक है।
+                </p>
+                <div class="love-meter">
+                    <div class="love-fill" id="loveFill"></div>
+                </div>
+                <p
+                    style="color: #ffcc00; font-family: 'Dancing Script', cursive; font-size: 1.5rem; text-align: center;">
+                    रिश्ते की गहराई: अनंत
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>यादों की राह</h3>
+                <ul class="footer-links">
+                    <li><a href="/" data-route="home"><i class="fas fa-heartbeat"></i> शुभकामनाओं का संदेश</a></li>
+                    <li><a href="/journey" data-route="journey"><i class="fas fa-road"></i> हमारा साथ</a></li>
+                    <li><a href="/gift" data-route="gift"><i class="fas fa-gift"></i> एक खास तोहफ़ा</a></li>
+                    <li><a href="/memories" data-route="memories"><i class="fas fa-camera-retro"></i> अनमोल यादें</a>
+                    </li>
+                    <li><a href="/promise" data-route="feedback"><i class="fas fa-comment-dots"></i> अपने विचार साझा
+                            करें</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>दिलों का जुड़ाव</h3>
+                <div class="footer-social">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fas fa-heart"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fas fa-music"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fas fa-video"></i>
+                    </a>
+                </div>
+
+                <div class="countdown-container">
+                    <div class="countdown-title">एक और खुशहाल साल की शुरुआत</div>
+                    <div class="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="days">365</div>
+                            <div class="countdown-label">दिन</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="hours">23</div>
+                            <div class="countdown-label">घंटे</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="minutes">59</div>
+                            <div class="countdown-label">मिनट</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="seconds">59</div>
+                            <div class="countdown-label">सेकंड</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p style="font-size: 1.3rem; margin-bottom: 20px;">
+                <span class="footer-heart">❤</span> के साथ मेरी प्यारी दीदी और आदरणीय जीजा जी के लिए बनाया गया
+            </p>
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #ccccff;">
+                नया साल 2026 आप दोनों के जीवन में सुख, शांति और ढेर सारी खुशियाँ लेकर आए।
+            </p>
+            <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <p style="color: #9999ff; font-size: 1rem;">
+                    © 2026 परिवार और रिश्तों की कहानी।<br>
+                    दुआओं, सम्मान और सच्चे अपनापन के साथ
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // DOM Elements
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const submitBtn = document.getElementById('submitFeedback');
+        const feedbackText = document.getElementById('feedbackText');
+        const btnText = document.getElementById('btnText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const successMessage = document.getElementById('successMessage');
+        const heartBg = document.getElementById('heartBg');
+        const magicDust = document.getElementById('magicDust');
+        const roseContainer = document.getElementById('roseContainer');
+        const starsContainer = document.getElementById('stars');
+        const loveFill = document.getElementById('loveFill');
+        const countdownDays = document.getElementById('days');
+        const countdownHours = document.getElementById('hours');
+        const countdownMinutes = document.getElementById('minutes');
+        const countdownSeconds = document.getElementById('seconds');
+
+        // Create stars background
+        function createStars() {
+            const starCount = 200;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                const size = Math.random() * 3;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const opacity = 0.2 + Math.random() * 0.8;
+                const twinkleDelay = Math.random() * 5;
+
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.opacity = opacity;
+                star.style.animationDelay = `${twinkleDelay}s`;
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const heartCount = 30;
+            const hearts = ['❤', '💖', '💕', '💗', '💓', '💞', '💘', '💝'];
+
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-particle');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+                    const size = 20 + Math.random() * 30;
+                    const left = Math.random() * 100;
+                    const duration = 15 + Math.random() * 20;
+                    const delay = Math.random() * 5;
+                    const color = `hsl(${Math.random() * 60 + 300}, 100%, 70%)`;
+
+                    heart.style.left = `${left}%`;
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.color = color;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.animationDuration = `${duration}s`;
+
+                    heartBg.appendChild(heart);
+
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, (duration + delay) * 1000);
+                }, i * 500);
+            }
+        }
+
+        // Create magic dust particles
+        function createMagicDust() {
+            const dustCount = 50;
+
+            for (let i = 0; i < dustCount; i++) {
+                const dust = document.createElement('div');
+                dust.classList.add('dust-particle');
+
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 3;
+                const size = 2 + Math.random() * 4;
+
+                dust.style.left = `${left}%`;
+                dust.style.top = `${top}%`;
+                dust.style.width = `${size}px`;
+                dust.style.height = `${size}px`;
+                dust.style.animation = `sparkleFlash ${duration}s infinite ${delay}s`;
+
+                magicDust.appendChild(dust);
+            }
+        }
+
+        // Create floating roses
+        function createFloatingRoses() {
+            const roseCount = 15;
+
+            for (let i = 0; i < roseCount; i++) {
+                setTimeout(() => {
+                    const rose = document.createElement('div');
+                    rose.classList.add('floating-rose');
+                    rose.innerHTML = '🌹';
+
+                    const left = Math.random() * 100;
+                    const duration = 20 + Math.random() * 20;
+                    const delay = Math.random() * 10;
+                    const size = 30 + Math.random() * 40;
+
+                    rose.style.left = `${left}%`;
+                    rose.style.fontSize = `${size}px`;
+                    rose.style.animationDelay = `${delay}s`;
+                    rose.style.animationDuration = `${duration}s`;
+
+                    roseContainer.appendChild(rose);
+
+                    setTimeout(() => {
+                        if (rose.parentNode) {
+                            rose.remove();
+                        }
+                    }, (duration + delay) * 1000);
+                }, i * 1500);
+            }
+        }
+
+        // Add sparkleFlash animation for dust particles
+        const sparkleStyle = document.createElement('style');
+        sparkleStyle.textContent = `
+            @keyframes sparkleFlash {
+                0%, 100% { opacity: 0; }
+                50% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(sparkleStyle);
+
+        // Update love meter animation
+        function animateLoveMeter() {
+            let width = 95;
+            setInterval(() => {
+                width = width === 95 ? 100 : 95;
+                loveFill.style.width = `${width}%`;
+            }, 2000);
+        }
+
+        // Update countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const nextAnniversary = new Date(now.getFullYear() + 1, 0, 1);
+
+            const diff = nextAnniversary - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            countdownDays.textContent = days.toString().padStart(2, '0');
+            countdownHours.textContent = hours.toString().padStart(2, '0');
+            countdownMinutes.textContent = minutes.toString().padStart(2, '0');
+            countdownSeconds.textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Create heart burst effect
+        function createHeartBurst(count, originX, originY) {
+            const hearts = ['❤', '💖', '💕', '💗', '💓', '💞'];
+
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = `${originX}px`;
+                    heart.style.top = `${originY}px`;
+                    heart.style.fontSize = `${20 + Math.random() * 30}px`;
+                    heart.style.color = `hsl(${Math.random() * 60 + 300}, 100%, 70%)`;
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1000';
+                    heart.style.opacity = '0.8';
+                    heart.style.textShadow = '0 0 10px currentColor';
+
+                    document.body.appendChild(heart);
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 100 + Math.random() * 200;
+                    const duration = 1000 + Math.random() * 1000;
+
+                    const animation = heart.animate([
+                        {
+                            transform: 'translate(0, 0) scale(1)',
+                            opacity: 0.8
+                        },
+                        {
+                            transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1.5)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+
+                    animation.onfinish = () => heart.remove();
+                }, i * 50);
+            }
+        }
+
+        // Handle hamburger menu
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Handle navigation link clicks
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // सिर्फ active class change करो
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // mobile menu close
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+
+                // ❌ preventDefault नहीं
+                // ❌ scroll logic नहीं
+                // browser को navigation करने दो
+            });
+        });
+
+
+       // Handle feedback submission (NO DATABASE, NO API)
+submitBtn.addEventListener('click', () => {
+    const feedback = feedbackText.value.trim();
+
+    // Simple validation
+    if (feedback.length < 5) {
+        feedbackText.style.animation = 'shake 0.5s';
+        setTimeout(() => feedbackText.style.animation = '', 500);
+        feedbackText.focus();
+        return;
+    }
+
+    // Loading UI
+    btnText.style.display = 'none';
+    loadingSpinner.style.display = 'block';
+    submitBtn.disabled = true;
+
+    // Fake submit delay (for nice UX)
+    setTimeout(() => {
+        // ✅ SHOW SUCCESS UI
+        successMessage.style.display = 'block';
+        feedbackText.value = '';
+
+        const rect = submitBtn.getBoundingClientRect();
+        createHeartBurst(
+            20,
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2
+        );
+
+        successMessage.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+        // Hide success after 5 sec
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 5000);
+
+        // Reset button
+        btnText.style.display = 'block';
+        loadingSpinner.style.display = 'none';
+        submitBtn.disabled = false;
+
+    }, 1200); // ⏳ fake submit time
+});
+
+
+        // AUTO ACTIVE NAV BASED ON URL
+        const currentPath = window.location.pathname;
+
+        navLinks.forEach(link => {
+            const linkPath = link.getAttribute('href');
+
+            if (linkPath === currentPath) {
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            }
+        });
+
+        // Add shake animation for empty feedback
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createStars();
+            createFloatingHearts();
+            createMagicDust();
+            createFloatingRoses();
+            animateLoveMeter();
+            updateCountdown();
+
+            // Update countdown every second
+            setInterval(updateCountdown, 1000);
+
+            // Replenish floating elements periodically
+            setInterval(() => {
+                createFloatingHearts();
+                createFloatingRoses();
+            }, 15000);
+
+            // Auto-focus on textarea
+            setTimeout(() => {
+                feedbackText.focus();
+            }, 1000);
+        });
+
+        // Handle scroll to update navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 42, 0.98)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 42, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Handle window resize to close mobile menu
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+    </script>
+</body>
+
+</html>
